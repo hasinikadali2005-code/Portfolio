@@ -1,0 +1,241 @@
+/* Experience.css — Dark Theme Vertical Timeline */
+.experience {
+  padding: 100px 24px;
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border);
+}
+
+.experience-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-align: left;
+  margin: 0 0 48px 0;
+  position: relative;
+  padding-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+/* Timeline container */
+.exp-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Vertical line */
+.exp-timeline::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  bottom: 12px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent), rgba(0,210,255,0.2), transparent);
+}
+
+/* Each experience entry */
+.exp-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  padding-bottom: 40px;
+  position: relative;
+}
+
+.exp-entry:last-child {
+  padding-bottom: 0;
+}
+
+/* Timeline dot */
+.exp-timeline-dot {
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  margin-top: 4px;
+}
+
+.exp-timeline-dot::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: var(--bg-primary);
+  border: 2px solid var(--text-muted);
+  border-radius: 50%;
+}
+
+.exp-entry--current .exp-timeline-dot::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+}
+
+/* Pulse ring for current entry */
+.exp-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: expPulse 2.5s ease-out infinite;
+  width: 33px;
+  height: 33px;
+  opacity: 0;
+}
+
+@keyframes expPulse {
+  0% { transform: scale(0.4); opacity: 0.7; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+/* Card */
+.exp-card {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  transition: all 0.3s ease;
+}
+
+.exp-entry--current .exp-card {
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 1px rgba(0,210,255,0.08), var(--shadow-accent);
+}
+
+.exp-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-accent);
+  background: var(--bg-card-hover);
+}
+
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.exp-meta {
+  flex: 1;
+}
+
+.exp-duration {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+  background: var(--accent-glow);
+  border: 1px solid var(--accent-border);
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+}
+
+.job-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 6px 0;
+  line-height: 1.3;
+}
+
+.company-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.exp-content {
+  padding-left: 0;
+}
+
+.responsibilities-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+}
+
+.responsibility-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.bullet {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 14px;
+}
+
+.cert-link-wrapper {
+  margin-top: 24px;
+}
+
+.verification-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: transparent;
+  transition: all 0.25s ease;
+}
+
+.verification-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .experience {
+    padding: 80px 20px;
+  }
+
+  .exp-card {
+    padding: 24px 20px;
+  }
+
+  .job-title {
+    font-size: 18px;
+  }
+}
